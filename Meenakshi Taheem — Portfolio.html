@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meenakshi Taheem — Portfolio</title>
+<link href="./Meenakshi Taheem — Portfolio_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0F1923;
+    --ink2:    #2A3A4A;
+    --gold:    #B8964A;
+    --gold-lt: #D4AF6E;
+    --cream:   #F8F5F0;
+    --warm:    #EDE8E0;
+    --white:   #FFFFFF;
+    --muted:   #7A8A96;
+    --rule:    #D6CFC4;
+    --serif:   'Cormorant Garamond', Georgia, serif;
+    --sans:    'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,25,35,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+    border-bottom: 1px solid rgba(184,150,74,0.25);
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold-lt);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-lt); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 64px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 5.5vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-lt);
+    display: block;
+  }
+  .hero-title {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    margin-top: 16px;
+  }
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.72);
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+  .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-lt); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--ink) 0%, transparent 40%);
+    z-index: 1;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(184,150,74,0.04) 60px,
+        rgba(184,150,74,0.04) 61px
+      );
+    z-index: 0;
+  }
+  .hero-stat-stack {
+    position: absolute;
+    right: 64px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,150,74,0.2);
+    padding: 24px 32px;
+    text-align: right;
+    backdrop-filter: blur(8px);
+    min-width: 220px;
+  }
+  .hero-stat .num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold-lt);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 80px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block; width: 48px; height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 100px 80px; }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block; width: 24px; height: 1px; background: var(--gold);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 3.5vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+  .section-lead {
+    font-size: 17px;
+    color: var(--ink2);
+    line-height: 1.8;
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--rule);
+    margin: 0;
+  }
+
+  /* ── METRICS STRIP ── */
+  #metrics {
+    background: var(--ink);
+    padding: 72px 80px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+  .metric-item {
+    padding: 32px 40px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .metric-item:last-child { border-right: none; }
+  .metric-num {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold-lt);
+    line-height: 1;
+    display: block;
+  }
+  .metric-unit {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--gold);
+  }
+  .metric-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 8px;
+    display: block;
+  }
+  .metric-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-left {}
+  .about-right { padding-top: 16px; }
+  .about-quote {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink2);
+    border-left: 3px solid var(--gold);
+    padding-left: 28px;
+    margin-bottom: 40px;
+  }
+  .about-body {
+    font-size: 15px;
+    color: var(--ink2);
+    line-height: 1.85;
+    margin-bottom: 24px;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .skill-tag {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink2);
+  }
+  .skill-tag strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    background: var(--cream);
+  }
+  .exp-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .exp-item {
+    position: relative;
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -44px; top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 24px;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .exp-company {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+  .exp-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .exp-dates {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    display: block;
+  }
+  .exp-loc {
+    font-size: 12px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+  .exp-summary {
+    font-size: 15px;
+    color: var(--ink2);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+  .exp-achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .achievement-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .achievement-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .achievement-card:hover::before { transform: scaleX(1); }
+  .achievement-stat {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .achievement-desc {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+
+  /* ── CONTENT IPs ── */
+  #ips {
+    background: var(--ink);
+    color: var(--white);
+  }
+  #ips h2 { color: var(--white); }
+  #ips .section-lead { color: rgba(255,255,255,0.6); }
+  .ips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .ip-card {
+    background: var(--ink);
+    padding: 40px 32px;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .ip-card:hover { background: rgba(184,150,74,0.07); }
+  .ip-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .ip-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--gold-lt);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .ip-brand {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 14px;
+  }
+  .ip-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .ip-result {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .ip-links {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ip-links a {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ip-links a:hover { color: var(--gold-lt); }
+
+  /* ── CAPABILITIES ── */
+  #capabilities {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .cap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .cap-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cap-item:first-child { border-top: 1px solid var(--rule); }
+  .cap-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .cap-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cap-tag {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: var(--cream);
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+  }
+  .ai-stack {
+    margin-top: 40px;
+    padding: 32px;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .ai-stack-title {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ai-stack-title::after {
+    content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1);
+  }
+  .ai-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ai-tool {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(184,150,74,0.2);
+    padding: 7px 14px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── WORK SAMPLES ── */
+  #work {
+    background: var(--cream);
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .work-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  }
+  .work-card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: var(--warm);
+  }
+  .work-card-placeholder {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink2) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .work-card-placeholder .ph-icon { font-size: 32px; }
+  .work-card-placeholder .ph-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .work-card-body { padding: 24px; }
+  .work-card-cat {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .work-card-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .work-card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .work-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    margin-top: 16px;
+    transition: gap 0.2s;
+  }
+  .work-card-link:hover { gap: 10px; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    text-align: center;
+    padding: 100px 80px;
+  }
+  #contact h2 { color: var(--white); }
+  #contact .section-lead { color: rgba(255,255,255,0.55); margin: 0 auto 48px; }
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,150,74,0.2);
+    padding: 28px 40px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-card:hover {
+    background: rgba(184,150,74,0.08);
+    border-color: rgba(184,150,74,0.5);
+  }
+  .contact-card-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .contact-card-value {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+  }
+  .footer-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 40px;
+    margin-top: 40px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 1024px) {
+    section { padding: 80px 40px; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    #about, #capabilities { grid-template-columns: 1fr; gap: 48px; }
+    .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+    .ips-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 24px; }
+    .nav-links { gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 60px 24px; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .ips-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 32px 80px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#hero">Meenakshi Taheem</a>
+  <div class="nav-links">
+    <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#about">About</a>
+    <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#experience">Experience</a>
+    <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#ips">Content IPs</a>
+    <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#work">Work</a>
+    <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Portfolio · Delhi NCR, India</div>
+    <h1>Meenakshi<em>Taheem</em></h1>
+    <p class="hero-title">Content-Led Growth &amp; Marketing Communications Leader · 13+ Years</p>
+    <p class="hero-desc">
+      I turn complex products into stories people believe in — and strategies that make those stories perform. Across fintech, hospitality, and digital-first brands, I build content ecosystems that grow audiences, deepen trust, and move business metrics.
+    </p>
+    <div class="hero-cta-row">
+      <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#experience" class="btn-primary">View My Work ↓</a>
+      <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-stat-stack">
+      <div class="hero-stat">
+        <div class="num">2.5<span style="font-size:28px">M+</span></div>
+        <div class="label">Monthly Organic Visitors</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">4<span style="font-size:28px">×</span></div>
+        <div class="label">Growth in Direct Bookings</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">50<span style="font-size:28px">%</span></div>
+        <div class="label">Faster Campaign Delivery via AI</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- METRICS -->
+<div id="metrics">
+  <div class="metrics-grid">
+    <div class="metric-item fade-up visible">
+      <span class="metric-num">2.5<span class="metric-unit">M+</span></span>
+      <span class="metric-label">Monthly organic visits</span>
+      <span class="metric-sub">Scaled from 28K at FabHotels</span>
+    </div>
+    <div class="metric-item fade-up visible" style="transition-delay:0.1s">
+      <span class="metric-num">20<span class="metric-unit">K+</span></span>
+      <span class="metric-label">SEO pages built</span>
+      <span class="metric-sub">From 400 pages at start</span>
+    </div>
+    <div class="metric-item fade-up visible" style="transition-delay:0.2s">
+      <span class="metric-num">30<span class="metric-unit">%</span></span>
+      <span class="metric-label">Uplift in brand recall</span>
+      <span class="metric-sub">Sharma Ji Ka Beta series</span>
+    </div>
+    <div class="metric-item fade-up visible" style="transition-delay:0.3s">
+      <span class="metric-num">96<span class="metric-unit">%</span></span>
+      <span class="metric-label">Email inboxing rate</span>
+      <span class="metric-sub">2.5L sends/day at FabHotels</span>
+    </div>
+    <div class="metric-item fade-up visible" style="transition-delay:0.4s">
+      <span class="metric-num">1<span class="metric-unit">K+</span></span>
+      <span class="metric-label">Videos produced</span>
+      <span class="metric-sub">Short-form YouTube library</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left fade-up visible">
+    <div class="section-eyebrow">About</div>
+    <h2>Strategy rooted in <em>story</em></h2>
+    <blockquote class="about-quote">
+      "I've always believed that the best brands don't just communicate — they make people feel something."
+    </blockquote>
+    <p class="about-body">
+      With 13+ years spanning fintech, hospitality, e-commerce, and creator brands, I've built content functions from near-zero — architecting the strategies, teams, and systems that turn content into compounding business value.
+    </p>
+    <p class="about-body">
+      My academic background in History gives me an instinct for narrative that most marketers don't have. I understand how stories travel across cultures and time — and I apply that to building brand communication that actually sticks.
+    </p>
+    <p class="about-body">
+      I'm also an early and active adopter of AI-powered workflows, using tools like Claude, ChatGPT, Jasper, AirOps, and n8n to dramatically accelerate how teams ideate, produce, and distribute content.
+    </p>
+  </div>
+  <div class="about-right fade-up visible" style="transition-delay:0.15s">
+    <div class="section-eyebrow">What I bring</div>
+    <div class="skills-grid">
+      <div class="skill-tag"><strong>Brand Strategy</strong>Positioning, narrative architecture, campaign systems</div>
+      <div class="skill-tag"><strong>Content Leadership</strong>SEO · AEO · GEO · Editorial at scale</div>
+      <div class="skill-tag"><strong>Influencer Marketing</strong>Macro to micro, integrated campaign design</div>
+      <div class="skill-tag"><strong>CRM &amp; Lifecycle</strong>Email, WhatsApp, SMS, push — full journey</div>
+      <div class="skill-tag"><strong>AI-Powered Ops</strong>50% faster delivery, AI-first content workflows</div>
+      <div class="skill-tag"><strong>Content IPs</strong>Proprietary series that build brand equity</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow fade-up visible">Experience</div>
+  <h2 class="fade-up visible">13 years of <em>building</em></h2>
+  <p class="section-lead fade-up visible">Every role has been about building something that didn't exist — content engines, brand languages, growth systems.</p>
+
+  <div class="exp-timeline">
+
+    <!-- Astro Arun Pandit -->
+    <div class="exp-item fade-up visible">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Sr. Manager — Social Marketing</div>
+          <div class="exp-company">Astro Arun Pandit</div>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-dates">Nov 2025 – Feb 2026</span>
+          <span class="exp-loc">Noida, India</span>
+        </div>
+      </div>
+      <p class="exp-summary">Led organic social strategy and content operations for a high-reach astrology and spiritual wellness brand.</p>
+      <div class="exp-achievements">
+        <div class="achievement-card">
+          <div class="achievement-stat">+70%</div>
+          <div class="achievement-desc">Increase in organic traffic from Mahashivratri content campaign</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">+50%</div>
+          <div class="achievement-desc">Increase in sales within the campaign window</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">+50K</div>
+          <div class="achievement-desc">Followers added in 3 months through archival content repurposing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BASIC Home Loan -->
+    <div class="exp-item fade-up visible">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Senior Content Manager</div>
+          <div class="exp-company">BASIC Home Loan</div>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-dates">May 2023 – Aug 2025</span>
+          <span class="exp-loc">Gurugram, India</span>
+        </div>
+      </div>
+      <p class="exp-summary">Led brand, content, and marketing communications for a high-growth fintech company — building a full-funnel content engine that drove trust, reach, and conversions across Tier-1 and Tier-2 markets. Created multiple content IPs that became signature assets for the brand.</p>
+      <div class="exp-achievements">
+        <div class="achievement-card">
+          <div class="achievement-stat">+30%</div>
+          <div class="achievement-desc">Brand recall uplift via 15-episode #SharmaJiKaBeta edutainment series</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">₹1.10</div>
+          <div class="achievement-desc">CPV reduced from ₹1.70 in 3 months through influencer strategy</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">+25%</div>
+          <div class="achievement-desc">Brand recall improvement from #GharToBASICHai with Divya Dutta</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">−50%</div>
+          <div class="achievement-desc">Campaign turnaround time via AI-powered production workflows</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FabHotels -->
+    <div class="exp-item fade-up visible">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Content Lead</div>
+          <div class="exp-company">FabHotels</div>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-dates">Jun 2017 – Mar 2023</span>
+          <span class="exp-loc">Gurugram, India</span>
+        </div>
+      </div>
+      <p class="exp-summary">Joined as an early content hire and built the company's entire digital content, organic growth, CRM, and lifecycle marketing infrastructure from the ground up — scaling it to industry-leading benchmarks across SEO, email, video, and performance marketing.</p>
+      <div class="exp-achievements">
+        <div class="achievement-card">
+          <div class="achievement-stat">2.5M+</div>
+          <div class="achievement-desc">Monthly blog visitors scaled from 28K — 89× growth</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">20K+</div>
+          <div class="achievement-desc">SEO pages built from 400 through structured taxonomy</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">4×</div>
+          <div class="achievement-desc">Direct bookings — from ~500 to 2,000 daily via CRM campaigns</div>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-stat">55%</div>
+          <div class="achievement-desc">Email open rate at 2.5 lakh sends/day · 96% inboxing rate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Earlier -->
+    <div class="exp-item fade-up visible">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Content Lead → Editor</div>
+          <div class="exp-company">Dimension India Networks · Atlantic Publishers</div>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-dates">Jan 2012 – May 2017</span>
+          <span class="exp-loc">Noida &amp; Delhi</span>
+        </div>
+      </div>
+      <p class="exp-summary">Built editorial and content operations for consumer internet brands including MakeMyTrip, Yatra.com, UrbanClap, and Indiatimes. Earlier, edited academic publications and university textbooks at Atlantic Publishers. These years built my editorial rigour, SEO fundamentals, and cross-functional production instincts.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTENT IPs -->
+<section id="ips">
+  <div class="section-eyebrow fade-up visible">Signature Content IPs</div>
+  <h2 class="fade-up visible">Work that <em>lives</em> beyond the brief</h2>
+  <p class="section-lead fade-up visible">The content IPs I've created aren't just campaigns — they're recurring brand properties with their own audiences, formats, and equity.</p>
+
+  <div class="ips-grid">
+    <div class="ip-card fade-up visible">
+      <span class="ip-icon">🎬</span>
+      <div class="ip-name">#SharmaJiKaBeta vs BASIC Home Loan</div>
+      <div class="ip-brand">BASIC Home Loan</div>
+      <p class="ip-desc">15-episode edutainment micro-series that simplified the home loan journey for first-time buyers through relatable family storytelling.</p>
+      <div class="ip-result">+30% Brand Recall</div>
+      <div class="ip-links">
+        <a href="https://www.instagram.com/p/DKq0jd8Ot4Y/" target="_blank">↗ Episode on Instagram</a>
+        <a href="https://www.instagram.com/p/DH2fVGYOaKr/" target="_blank">↗ Episode on Instagram</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible" style="transition-delay:0.08s">
+      <span class="ip-icon">❤️</span>
+      <div class="ip-name">#GharToBASICHai</div>
+      <div class="ip-brand">BASIC Home Loan</div>
+      <p class="ip-desc">Customer testimonial series featuring Bollywood actor Divya Dutta — turning homebuyer stories into emotional brand anchors.</p>
+      <div class="ip-result">+25% Brand Recall in Surveys</div>
+      <div class="ip-links">
+        <a href="https://www.youtube.com/watch?v=3MShm7ws0fs" target="_blank">↗ Watch on YouTube</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible" style="transition-delay:0.16s">
+      <span class="ip-icon">🤝</span>
+      <div class="ip-name">#TarrikiPakki</div>
+      <div class="ip-brand">BASIC Home Loan · B2B</div>
+      <p class="ip-desc">B2B influencer campaign co-led with Prateek Gandhi — translating a complex channel partner proposition into aspirational storytelling.</p>
+      <div class="ip-result">Multi-Quarter Sales Lift</div>
+      <div class="ip-links">
+        <a href="https://youtu.be/gkcVvr-SW3w" target="_blank">↗ Watch Campaign</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible" style="transition-delay:0.24s">
+      <span class="ip-icon">🎙️</span>
+      <div class="ip-name">Vox Pop Series</div>
+      <div class="ip-brand">BASIC Home Loan</div>
+      <p class="ip-desc">Monthly street-interview series capturing real opinions on home ownership from CP, Khan Market, and Gurugram.</p>
+      <div class="ip-result">Consistent Community Engagement</div>
+      <div class="ip-links">
+        <a href="https://www.instagram.com/p/DH7lKaWuiM9/" target="_blank">↗ CP, Delhi</a>
+        <a href="https://www.instagram.com/p/DJVtZgfukBe/" target="_blank">↗ Khan Market</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible">
+      <span class="ip-icon">📰</span>
+      <div class="ip-name">WeeklyKhabar</div>
+      <div class="ip-brand">BASIC Home Loan</div>
+      <p class="ip-desc">Weekly industry news carousel series published every Friday — positioning BASIC as an informed voice in the real estate and fintech space.</p>
+      <div class="ip-result">Recurring Audience Touchpoint</div>
+      <div class="ip-links">
+        <a href="https://www.instagram.com/p/DMP-8Dvy-vR/" target="_blank">↗ View Edition</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible" style="transition-delay:0.08s">
+      <span class="ip-icon">📚</span>
+      <div class="ip-name">KnowBeyondBasic</div>
+      <div class="ip-brand">BASIC Home Loan</div>
+      <p class="ip-desc">Financial literacy glossary series educating first-time homebuyers on the terminology and concepts of the home loan journey.</p>
+      <div class="ip-result">Audience Education &amp; SEO</div>
+      <div class="ip-links">
+        <a href="https://www.instagram.com/p/DK119Pnup6M/" target="_blank">↗ View Series</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible" style="transition-delay:0.16s">
+      <span class="ip-icon">👥</span>
+      <div class="ip-name">PeopleofBASIC</div>
+      <div class="ip-brand">BASIC Home Loan</div>
+      <p class="ip-desc">Employee and customer humanisation series across video and social — building employer brand and trust simultaneously.</p>
+      <div class="ip-result">Brand Culture Storytelling</div>
+      <div class="ip-links">
+        <a href="https://www.youtube.com/watch?v=d5UIseIkMaw" target="_blank">↗ Watch on YouTube</a>
+        <a href="https://www.instagram.com/p/C84TvYVOGkP/" target="_blank">↗ Instagram</a>
+      </div>
+    </div>
+    <div class="ip-card fade-up visible" style="transition-delay:0.24s">
+      <span class="ip-icon">🎥</span>
+      <div class="ip-name">FabHotels YouTube Engine</div>
+      <div class="ip-brand">FabHotels</div>
+      <p class="ip-desc">Built a 1,000+ short-video library from scratch — testimonials, brand awareness, partner stories, and blog repurposing at scale.</p>
+      <div class="ip-result">1,000+ Assets · Built from Zero</div>
+      <div class="ip-links">
+        <a href="https://www.youtube.com/watch?v=8hEMZ9seJzg" target="_blank">↗ Watch Sample</a>
+        <a href="https://www.youtube.com/watch?v=78i3KJK-FxM" target="_blank">↗ Watch Sample</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="fade-up visible">
+    <div class="section-eyebrow">Capabilities</div>
+    <h2>Built for <em>full-stack</em> marketing</h2>
+    <p class="section-lead" style="margin-bottom:0">I don't specialise in one channel — I build the system that connects all of them.</p>
+  </div>
+  <div class="fade-up visible" style="transition-delay:0.15s">
+    <div class="cap-list">
+      <div class="cap-item">
+        <div class="cap-title">Brand Marketing &amp; Storytelling</div>
+        <div class="cap-tags">
+          <span class="cap-tag">Brand Strategy</span>
+          <span class="cap-tag">Narrative Design</span>
+          <span class="cap-tag">Campaign Architecture</span>
+          <span class="cap-tag">Content IP Development</span>
+          <span class="cap-tag">Brand Positioning</span>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-title">Content &amp; Organic Growth</div>
+        <div class="cap-tags">
+          <span class="cap-tag">SEO / AEO / GEO</span>
+          <span class="cap-tag">Long-form Editorial</span>
+          <span class="cap-tag">Short-form &amp; Social</span>
+          <span class="cap-tag">Video Scripting</span>
+          <span class="cap-tag">Thought Leadership</span>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-title">Integrated &amp; Performance Marketing</div>
+        <div class="cap-tags">
+          <span class="cap-tag">Influencer Marketing</span>
+          <span class="cap-tag">CRM &amp; Lifecycle</span>
+          <span class="cap-tag">Email Marketing</span>
+          <span class="cap-tag">WhatsApp &amp; SMS</span>
+          <span class="cap-tag">ORM</span>
+          <span class="cap-tag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-title">Team &amp; Cross-functional Leadership</div>
+        <div class="cap-tags">
+          <span class="cap-tag">Content Team Building</span>
+          <span class="cap-tag">Agency Management</span>
+          <span class="cap-tag">Editorial Workflows</span>
+          <span class="cap-tag">Stakeholder Communication</span>
+        </div>
+      </div>
+    </div>
+    <div class="ai-stack">
+      <div class="ai-stack-title">AI &amp; MarTech Stack</div>
+      <div class="ai-tools">
+        <span class="ai-tool">Claude</span>
+        <span class="ai-tool">ChatGPT</span>
+        <span class="ai-tool">Jasper AI</span>
+        <span class="ai-tool">AirOps</span>
+        <span class="ai-tool">NotebookLM</span>
+        <span class="ai-tool">n8n</span>
+        <span class="ai-tool">Perplexity</span>
+        <span class="ai-tool">Google AI Studio</span>
+        <span class="ai-tool">HubSpot</span>
+        <span class="ai-tool">CleverTap</span>
+        <span class="ai-tool">Notion AI</span>
+        <span class="ai-tool">SEMrush</span>
+        <span class="ai-tool">Google Search Console</span>
+        <span class="ai-tool">Meta Business Suite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <div class="section-eyebrow fade-up visible">Selected Work</div>
+  <h2 class="fade-up visible">From strategy to <em>execution</em></h2>
+  <p class="section-lead fade-up visible">A cross-section of campaigns, formats, and channels — from large-scale influencer programmes to lifecycle marketing to SEO architecture.</p>
+
+  <div class="work-grid">
+    <div class="work-card fade-up visible">
+      <div class="work-card-placeholder">
+        <span class="ph-icon">🎬</span>
+        <span class="ph-label">Influencer Reels</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-cat">Influencer Marketing · BASIC Home Loan</div>
+        <div class="work-card-title">Macro &amp; Micro Influencer Programme</div>
+        <p class="work-card-desc">Structured influencer campaigns featuring Dhruv Rathee, Raj Shamani, RJ Karishma, and others — driving 30% audience growth and reducing CPV from ₹1.70 to ₹1.10.</p>
+        <a href="https://www.instagram.com/p/DGVc3K8Nn5m/" target="_blank" class="work-card-link">View on Instagram ↗</a>
+      </div>
+    </div>
+    <div class="work-card fade-up visible" style="transition-delay:0.1s">
+      <div class="work-card-placeholder">
+        <span class="ph-icon">🏠</span>
+        <span class="ph-label">Vastu Content Series</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-cat">Content IP · BASIC Home Loan</div>
+        <div class="work-card-title">Vastu Series with @vastuprashaant</div>
+        <p class="work-card-desc">A culturally resonant educational series engaging homeowners and prospective buyers through Vastu principles — blending brand relevance with genuine utility.</p>
+        <a href="https://www.instagram.com/p/DLmqU3CO8LU/" target="_blank" class="work-card-link">View on Instagram ↗</a>
+      </div>
+    </div>
+    <div class="work-card fade-up visible" style="transition-delay:0.2s">
+      <div class="work-card-placeholder">
+        <span class="ph-icon">📧</span>
+        <span class="ph-label">Email Campaigns</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-cat">CRM &amp; Lifecycle · FabHotels</div>
+        <div class="work-card-title">Email Marketing at Scale</div>
+        <p class="work-card-desc">Built the email programme from a new domain to 2.5 lakh sends/day with 96% inboxing, 55% open rate, and 6% CTR — through progressive segmentation and seasonal campaign strategy.</p>
+        <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#experience" class="work-card-link">See Full Story ↗</a>
+      </div>
+    </div>
+    <div class="work-card fade-up visible">
+      <div class="work-card-placeholder">
+        <span class="ph-icon">🌐</span>
+        <span class="ph-label">SEO Architecture</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-cat">SEO &amp; Organic Growth · FabHotels</div>
+        <div class="work-card-title">20,000-Page SEO Architecture</div>
+        <p class="work-card-desc">Designed and built a scalable content taxonomy across cities, localities, landmarks, and categories — growing the website from 400 to 20,000+ pages and organic traffic from 1M to 2.5M.</p>
+        <a href="https://www.fabhotels.com/hotels-in-new-delhi/" target="_blank" class="work-card-link">View Live ↗</a>
+      </div>
+    </div>
+    <div class="work-card fade-up visible" style="transition-delay:0.1s">
+      <div class="work-card-placeholder">
+        <span class="ph-icon">📱</span>
+        <span class="ph-label">WhatsApp Marketing</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-cat">CRM &amp; Performance · FabHotels</div>
+        <div class="work-card-title">WhatsApp &amp; Promotional Campaigns</div>
+        <p class="work-card-desc">Designed and executed high-impact promotional campaigns — PayDay Sale, LongStay Deal, 3+1 Deal — using WhatsApp, SMS, and app notifications to drive direct bookings to 2,000/day.</p>
+        <a href="file:///Users/meenakshitaheem/Downloads/Meenakshi_Taheem_Portfolio.html#experience" class="work-card-link">See Full Story ↗</a>
+      </div>
+    </div>
+    <div class="work-card fade-up visible" style="transition-delay:0.2s">
+      <div class="work-card-placeholder">
+        <span class="ph-icon">✍️</span>
+        <span class="ph-label">Travel Writing</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-cat">Content Writing · FabHotels Blog</div>
+        <div class="work-card-title">Travel Content at 150+ Articles/Month</div>
+        <p class="work-card-desc">Led a high-output editorial programme targeting weekend getaways, hill stations, metro routes, and travel guides — growing monthly blog traffic from 8K to 2.5M.</p>
+        <a href="https://www.fabhotels.com/blog/weekend-getaways-near-delhi/" target="_blank" class="work-card-link">Read Sample ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow fade-up visible" style="justify-content:center">Contact</div>
+  <h2 class="fade-up visible" style="color:var(--white)">Let's build something <em>worth reading</em></h2>
+  <p class="section-lead fade-up visible">I'm currently exploring senior brand and content leadership roles. If you're building something ambitious and need a strategist who can own the narrative — let's talk.</p>
+  <div class="contact-cards fade-up visible">
+    <a href="mailto:meenakshi.taheem@gmail.com" class="contact-card">
+      <span class="contact-card-label">Email</span>
+      <span class="contact-card-value">meenakshi.taheem@gmail.com</span>
+    </a>
+    <a href="tel:+918802418315" class="contact-card">
+      <span class="contact-card-label">Phone</span>
+      <span class="contact-card-value">+91 88024 18315</span>
+    </a>
+    <a href="https://www.linkedin.com/in/meenakshitaheem-110b9136" target="_blank" class="contact-card">
+      <span class="contact-card-label">LinkedIn</span>
+      <span class="contact-card-value">meenakshitaheem</span>
+    </a>
+  </div>
+  <p class="footer-note">Meenakshi Taheem · Delhi NCR, India · Content-Led Growth &amp; Marketing Communications Leader · 13+ Years</p>
+</section>
+
+<script>
+  // Intersection observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+
+</body></html>
